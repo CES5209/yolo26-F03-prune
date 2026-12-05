@@ -1,0 +1,18 @@
+# 注意：此处不锁死 torch / torchvision 版本。
+# 请先在虚拟环境中按自己的显卡（CUDA 版本）或 CPU 安装 PyTorch（见 README）：
+#   https://pytorch.org/get-started/locally/
+# 再执行：pip install -r requirements.txt
+
+ultralytics==8.4.14
+torch-pruning==1.6.0
+pyyaml
+matplotlib
+polars
+ultralytics-thop
+
+# 可选：若需运行 05_export.py 导出 ONNX / OpenVINO 并做数值校验，取消下面注释再安装
+# onnx
+# onnxscript
+# onnxslim
+# onnxruntime
+# openvino

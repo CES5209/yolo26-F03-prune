@@ -1,0 +1,12 @@
+# yolo26-F03-prune 的训练超参覆盖文件（可选）。
+#
+# 基础训练超参位于 vendor/configs/train.yaml；在这里写同名项即可覆盖，
+# 各训练脚本启动时会自动打印被覆盖的项。
+#
+# 配套参数说明（有效 batch 大小 = batch × accumulate = nbs = 64）：
+#   - nbs 保持 train.yaml 的 64 → 梯度累积 accumulate 自动随 batch 调整（batch=16 时 accumulate=4）；
+#   - weight_decay、lr0=0.001、每轮优化步数和稀疏化步数预算均保持匹配；
+#   - 若显存不够（OOM），把 batch 改成 8 或 4 即可；
+#   - 若 Windows 多进程读图报错，把 workers 改回 0。
+batch: 16
+workers: 4
